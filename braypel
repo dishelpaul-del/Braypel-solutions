@@ -1,0 +1,167 @@
+import React, { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+import { Mail, Phone, MapPin, BarChart3, Lightbulb, ShieldCheck } from "lucide-react";
+
+export default function BraypelWebsite() {
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState("");
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setStatus("Sending...");
+
+    try {
+      const response = await fetch("https://formspree.io/f/YOUR_FORM_ID", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        setStatus("Message sent successfully!");
+        setFormData({ name: "", email: "", message: "" });
+      } else {
+        setStatus("Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      setStatus("Error sending message.");
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-white text-gray-800 relative">
+      {/* Header */}
+      <header className="bg-black text-white p-4 shadow-lg">
+        <div className="max-w-6xl mx-auto flex justify-between items-center">
+          <div className="flex items-center space-x-3">
+            <img
+              src="/logo.png"
+              alt="Braypel Solutions Logo"
+              className="h-12 w-auto"
+            />
+            <h1 className="text-xl font-bold tracking-wide">
+              <span className="text-green-500">Braypel</span>{" "}
+              <span className="text-orange-500">Solutions</span> Ltd
+            </h1>
+          </div>
+          <nav className="space-x-6 hidden md:block">
+            <a href="#about" className="hover:text-green-500">About</a>
+            <a href="#services" className="hover:text-green-500">Services</a>
+            <a href="#contact" className="hover:text-green-500">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="bg-gradient-to-r from-green-600 via-black to-orange-500 text-white py-20 text-center px-6">
+        <motion.h2
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-4xl md:text-5xl font-extrabold mb-6"
+        >
+          Information & Business Consultation Services
+        </motion.h2>
+        <p className="text-lg mb-8">
+          Empowering businesses with innovative solutions and strategic insights.
+        </p>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="py-16 px-6">
+        <h3 className="text-3xl font-bold text-center mb-12">Our Services</h3>
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <Card className="rounded-2xl shadow-lg">
+            <CardContent className="p-6 text-center">
+              <Lightbulb className="mx-auto mb-4 text-green-600" size={40} />
+              <h4 className="text-xl font-semibold">Business Strategy</h4>
+              <p>Growth planning, market research & development.</p>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-2xl shadow-lg">
+            <CardContent className="p-6 text-center">
+              <BarChart3 className="mx-auto mb-4 text-orange-500" size={40} />
+              <h4 className="text-xl font-semibold">Data & Information</h4>
+              <p>Analytics, reporting systems & digital transformation.</p>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-2xl shadow-lg">
+            <CardContent className="p-6 text-center">
+              <ShieldCheck className="mx-auto mb-4 text-black" size={40} />
+              <h4 className="text-xl font-semibold">Corporate Advisory</h4>
+              <p>Governance, compliance & risk management.</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="py-16 bg-black text-white px-6">
+        <h3 className="text-3xl font-bold text-center mb-8">Contact Us</h3>
+        <form onSubmit={handleSubmit} className="max-w-3xl mx-auto space-y-6">
+          <input
+            type="text"
+            name="name"
+            placeholder="Your Name"
+            required
+            value={formData.name}
+            onChange={handleChange}
+            className="w-full p-3 rounded-xl text-black"
+          />
+          <input
+            type="email"
+            name="email"
+            placeholder="Your Email"
+            required
+            value={formData.email}
+            onChange={handleChange}
+            className="w-full p-3 rounded-xl text-black"
+          />
+          <textarea
+            name="message"
+            placeholder="Your Message"
+            required
+            value={formData.message}
+            onChange={handleChange}
+            className="w-full p-3 rounded-xl text-black"
+            rows="5"
+          ></textarea>
+          <Button className="bg-green-600 hover:bg-green-700 rounded-2xl px-6 py-3">
+            Send Message
+          </Button>
+          {status && <p className="text-center mt-4">{status}</p>}
+        </form>
+
+        <div className="text-center mt-12 space-y-3">
+          <p><Phone className="inline mr-2" /> +254 723 103 633</p>
+          <p><Mail className="inline mr-2" /> braypelsolutions@gmail.com</p>
+          <p><MapPin className="inline mr-2" /> Nairobi, Kenya</p>
+        </div>
+      </section>
+
+      {/* WhatsApp Button */}
+      <a
+        href="https://wa.me/254723103633"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg"
+      >
+        WhatsApp
+      </a>
+
+      <footer className="bg-gray-900 text-gray-400 text-center p-4 text-sm">
+        © {new Date().getFullYear()} Braypel Solutions Ltd. All rights reserved.
+      </footer>
+    </div>
+  );
+}
